@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบการพยาบาลผู้สูงอายุ ชุดที่ 11 (20 ข้อ)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f0fdf4; /* Green background tint */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        @media (min-width: 500px) {
+            .slide-container {
+                height: 95vh;
+                border-radius: 24px;
+                border: 1px solid #bbf7d0; /* Green border */
+            }
+        }
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .choice-btn:active {
+            transform: scale(0.98);
+        }
+        .correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+        }
+        .wrong {
+            background-color: #fef2f2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+        }
+        .correct-mark {
+            background-color: #16a34a !important;
+            border-color: #16a34a !important;
+            color: white !important;
+        }
+        .wrong-mark {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: white !important;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f0fdf4;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #4ade80;
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Header -->
+        <div id="quiz-header" class="hidden bg-green-600 px-6 py-4 shadow-md z-20 shrink-0 text-white">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-xl font-bold text-white">การพยาบาลผู้สูงอายุ</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="text-xs text-green-100 opacity-90">ชุดที่ 11 (20 ข้อ)</span>
+                        <span class="bg-green-500 text-[10px] px-2 py-0.5 rounded-full border border-green-400 flex items-center gap-1 text-white">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="timer-display">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-green-700/50 px-3 py-1 rounded-full text-sm font-bold backdrop-blur-sm border border-green-500/30 text-white">
+                    <span id="current-q">1</span> / <span id="total-q">20</span>
+                </div>
+            </div>
+            <div class="w-full bg-green-800/30 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-green-200 h-full transition-all duration-300" style="width: 1%"></div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 bg-slate-50" id="content-area">
+            
+            <!-- Start Screen -->
+            <div id="start-screen" class="relative h-full flex flex-col items-center justify-center text-center p-6 fade-in">
+                <div class="w-24 h-24 bg-green-100 rounded-3xl flex items-center justify-center mb-6 shadow-sm border border-green-200">
+                    <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xs font-bold text-green-600 uppercase tracking-[0.2em] mb-2">เตรียมสอบ</h2>
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-4 tracking-tight">การพยาบาล<br><span class="text-green-600 text-2xl font-bold">ผู้สูงอายุ ชุดที่ 11</span></h1>
+                <p class="text-slate-500 mb-10 leading-relaxed font-light">จำนวน 20 ข้อ<br>พร้อมเฉลยละเอียดและจับเวลา</p>
+                
+                <button onclick="startQuiz()" class="w-full max-w-[280px] py-4 bg-green-600 text-white font-bold rounded-2xl hover:bg-green-700 transition-all shadow-xl shadow-green-100 flex items-center justify-center gap-3 group">
+                    เริ่มทำข้อสอบ
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </button>
+
+                <!-- Footer Credit -->
+                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-slate-200 shadow-sm transition-transform hover:scale-105 cursor-pointer">
+                    <div class="bg-[#06C755] p-1 rounded-md">
+                        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.365 9.517c.127 0 .23.101.23.226v5.122c0 .124-.103.226-.23.226h-1.579c-.127 0-.23-.102-.23-.226V9.743c0-.125.103-.226.23-.226h1.579zm-4.14 0c.127 0 .23.101.23.226v5.122c0 .124-.103.226-.23.226h-1.579c-.127 0-.23-.102-.23-.226V11.23h-1.127v3.635c0 .124-.103.226-.23.226h-1.579c-.127 0-.23-.102-.23-.226V9.743c0-.125.103-.226.23-.226h1.579c.127 0 .23.101.23.226v1.168h1.127V9.743c0-.125.103-.226.23-.226h1.579zm-6.208 0c.127 0 .23.101.23.226v3.743h1.579c.127 0 .23.102.23.226v1.153c0 .124-.103.226-.23.226H7.438c-.127 0-.23-.102-.23-.226V9.743c0-.125.103-.226.23-.226h1.579zm13.435 5.563v-5.122c0-.98-.797-1.777-1.777-1.777h-1.579c-.98 0-1.777.797-1.777 1.777v1.168h-1.127V9.743c0-.98-.797-1.777-1.777 1.777h3.158c.98 0 1.777-.797 1.777-1.777v-1.153h1.127v1.153c0 .98.797 1.777 1.777 1.777h1.579c.98 0 1.777-.797 1.777-1.777v-3.635h1.127v3.635c0 .98.797 1.777 1.777 1.777h1.579c.98 0 1.777-.797 1.777-1.777zM24 10.314C24 4.943 18.615 0 12 0S0 4.943 0 10.314c0 4.807 4.27 8.842 10.035 9.423.391.083.923.258 1.058.589.12.29.081.746.039 1.15l-.171 1.027c-.052.312-.252 1.22.108 1.666.36.444 1.026.161 1.442-.113l6.044-3.953c1.558-.946 2.682-2.393 3.32-4.048C23.279 14.394 24 12.44 24 10.314z"/>
+                        </svg>
+                    </div>
+                    <span class="text-[13px] font-bold text-slate-700">@263qoizl</span>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="hidden fade-in py-8">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-4">
+                        <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800">ทำข้อสอบเรียบร้อย!</h2>
+                    <p class="text-slate-500 font-light">สรุปผลคะแนนของคุณ</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-green-600" id="result-score">0 / 20</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">คะแนนที่ได้</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-purple-600" id="result-time">00:00</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">เวลาที่ใช้</span>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 border border-green-100 rounded-2xl p-6 mb-8 text-center">
+                    <span class="block text-sm text-green-800 font-medium mb-1">ร้อยละของคุณ</span>
+                    <span class="text-4xl font-black text-green-700" id="result-percent">0%</span>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="viewReview()" class="w-full py-4 bg-white border border-green-600 text-green-600 font-bold rounded-xl hover:bg-green-50 transition-colors shadow-sm">ตรวจสอบคำตอบ</button>
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-all shadow-md shadow-green-200 font-bold">กลับหน้าแรก</button>
+                </div>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="question-view" class="hidden">
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 mb-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-green-500"></div>
+                    <span class="text-green-600 font-bold text-sm block mb-2 uppercase tracking-wide">คำถาม</span>
+                    <p id="question-text" class="text-lg text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-3 mb-6" id="choices-container"></div>
+
+                <div id="explanation-box" class="hidden fade-in bg-orange-50 border border-orange-100 rounded-xl p-5 mb-6 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3 border-b border-orange-200 pb-2">
+                        <div class="bg-orange-100 p-1.5 rounded-lg">
+                            <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <span class="font-bold text-orange-800 text-base">เฉลยและเหตุผล</span>
+                    </div>
+                    <div id="explanation-content" class="text-slate-700 text-sm leading-relaxed space-y-2 font-light"></div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-3 rounded-lg border border-slate-300 bg-white text-slate-600 font-medium hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        ก่อนหน้า
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-4 py-3 rounded-lg bg-green-600 text-white font-medium hover:bg-green-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-green-200 font-bold">
+                        <span id="next-text">ถัดไป</span>
+                        <svg id="next-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                 <div class="mb-8">
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm text-slate-600 bg-white shadow-sm outline-none">
+                        <option value="">-- ไปยังข้อที่ --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                text: "ผู้สูงอายุรายหนึ่ง มีอาชีพเจ้าโรงสี เป็นโรคเบาหวานและความดันโลหิตสูง ควบคุมอาการได้ เวลาไปทำบุญที่วัดจะชอบให้คำแนะนำเรื่องการดูแลสุขภาพกับบุคคลคนอื่น ผู้สูงอายุรายนี้จัดเป็นผู้สูงอายุประเภทใด",
+                choices: [
+                    { id: 1, text: "Frail ageing (ผู้สูงอายุที่เปราะบาง)" },
+                    { id: 2, text: "Active ageing (ผู้สูงอายุพฤฒพลัง)" },
+                    { id: 3, text: "Healthy ageing (ผู้สูงอายุที่สุขภาพดี)" },
+                    { id: 4, text: "Successful ageing (ผู้สูงอายุที่มีความสำเร็จในชีวิต)" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>Active ageing (ผู้สูงอายุพฤฒพลัง)<br><br>เหตุผล: ความหมายของ Active aging หรือ พฤฒพลัง คือ ผู้สูงอายุที่มีกระบวนการในการดูแลตนเองและมีคุณภาพชีวิตที่ดี ได้แก่ การมีส่วนร่วม และความมั่นคงของชีวิต กล่าวคือ การมีศักยภาพด้านร่างกาย สังคมและจิตใจในตลอดช่วงชีวิตของบุคคลนั้น จะนำมาซึ่งการมีส่วนร่วมในสังคม ให้บรรลุตามความต้องการและความสามารถของตนเอง"
+            },
+            {
+                id: 2,
+                text: "ข้อใดเป็นผลกระทบจากการเปลี่ยนแปลงโครงสร้างประชากรผู้สูงอายุของประเทศไทยมากที่สุด",
+                choices: [
+                    { id: 1, text: "มีสถานรับเลี้ยงผู้สูงอายุมากขึ้น" },
+                    { id: 2, text: "มีหน่วยงานจัดกิจกรรมทางสังคมแก่ผู้สูงอายุ" },
+                    { id: 3, text: "รัฐจัดสรรงบประมาณเพื่อสวัสดิการของผู้สูงอายุ" },
+                    { id: 4, text: "มีบุคลากรทางด้านสาธารณสุขที่มีความรู้เฉพาะด้านผู้สูงอายุ" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>รัฐจัดสรรงบประมาณเพื่อสวัสดิการของผู้สูงอายุ<br><br>เหตุผล: ความเจริญก้าวหน้าทางการแพทย์และสาธารณสุขทำให้ประชากรมีอายุขัยยืนยาวขึ้นทำให้การเปลี่ยนแปลงโครงสร้างประชากรมีผู้สูงอายุมากขึ้น ร่วมกับอัตราเกิดของเด็กลดลงและอัตราตายอยู่ในระดับต่ำ เป็นข้อบ่งชี้ว่าประเทศไทยก้าวสู่สังคมผู้สูงอายุ จึงมีภาระพึ่งพิงเพิ่มขึ้น ดังนั้นรัฐจึงต้องจัดสรรงบประมาณเพื่อสวัสดิการของผู้สูงอายุ เพื่อเตรียมภาวการณ์ดูแลสุขภาพที่เหมาะสม ป้องกันภาวะเจ็บป่วยเรื้อรัง"
+            },
+            {
+                id: 3,
+                text: "ผู้สูงอายุหลังผ่าตัดเปลี่ยนข้อสะโพก 2 สัปดาห์ เดินเองได้บ้าง กลัวว่าตนเองจะหกล้มบทบาทของพยาบาลในการดูแลผู้สูงอายุข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "แนะนำให้ญาติคอยดูแลช่วยเหลือในการทำกิจกรรม" },
+                    { id: 2, text: "ส่งเสริม สนับสนุนให้กำลังใจในการทำกิจกรรม" },
+                    { id: 3, text: "ปลอบโยนให้ผู้สูงอายุคลายความวิตกกังวล" },
+                    { id: 4, text: "ดูแลช่วยเหลือการทำกิจกรรมอย่างใกล้ชิด" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>ส่งเสริม สนับสนุนให้กำลังใจในการทำกิจกรรม<br><br>เหตุผล: ผู้สูงอายุรายนี้พยาบาลควรสนับสนุนและส่งเสริมให้กำลังใจในการทำกิจกรรม โดยการฟื้นตัวหลังผ่าตัดสามารถเริ่มได้ในวันที่ 2-3 หลังผ่าตัด หัดงอข้อสะโพกในวันที่ 4-5 จนถึงสัปดาห์ที่2 จะสามารถลุกเดินโดยมีคนช่วย และสามารถลุกเดินได้เองในสัปดาห์ที่ 3 โดยพยาบาลควรส่งเสริม สนับสนุนให้กำลังใจในการทำกิจกรรมอย่างต่อเนื่อง และเสริมแรงให้ผู้สูงอายุรู้สึกว่าตนเองมีความสามารถปฏิบัติได้จะทำให้ความกังวลใจลดลง และทำกิจกรรมด้วยตนเองอย่างเหมาะสม"
+            },
+            {
+                id: 4,
+                text: "ข้อใดคือสิทธิและสวัสดิการสำหรับผู้สูงอายุ",
+                choices: [
+                    { id: 1, text: "ผู้สูงอายุทุกคนมีสิทธิได้รับการรักษาพยาบาล" },
+                    { id: 2, text: "ผู้สูงอายุทุกคนมีสิทธิได้รับเบี้ยยังชีพจากรัฐบาล" },
+                    { id: 3, text: "ผู้สูงอายุทุกคนได้รับการยกเว้นค่าเข้าชมสถานที่ของรัฐ" },
+                    { id: 4, text: "บุตรทุกคนมีสิทธิได้รับการลดหย่อนภาษีค่าอุปการะเลี้ยงดูบิดามารดา" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ผู้สูงอายุทุกคนได้รับการยกเว้นค่าเข้าชมสถานที่ของรัฐ<br><br>เหตุผล: เป็นสิทธิและสวัสดิการสำหรับผู้สูงอายุทุกคน ส่วนข้อ 1.ผู้สูงอายุที่มีสิทธิได้รับการรักษาพยาบาลได้แก่ ผู้สูงอายุที่ไม่มีสวัสดิการ เป็นข้าราชการ ประกันสังคม 2. ผู้สูงอายุทุกคนมีสิทธิได้รับเบี้ยยังชีพจากรัฐบาลเฉพาะผู้สูงอายุไม่มีรายได้ และไม่เป็นข้าราชการบำนาญ 3. บุตรที่มีสิทธิได้รับการลดหย่อนภาษีค่าอุปการะเลี้ยงดูบิดามารดาเฉพาะที่บิดา มารดา มีรายได้น้อยกว่า 30,000 บาท/ปี"
+            },
+            {
+                id: 5,
+                text: "ผู้สูงอายุที่สุขภาพแข็งแรง และอาศัยอยู่กับครอบครัวในชุมชนเมือง ระบบการบริการสุขภาพควรเป็นรูปแบบใด",
+                choices: [
+                    { id: 1, text: "ศูนย์การดูแลสุขภาพ" },
+                    { id: 2, text: "อาสาสมัครดูแลผู้สูงอายุ" },
+                    { id: 3, text: "ศูนย์ส่งเสริมสุขภาพผู้สูงอายุ" },
+                    { id: 4, text: "การดูแลสุขภาพที่บ้านโดยบุคลากรสาธารณสุข" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ศูนย์ส่งเสริมสุขภาพผู้สูงอายุ<br><br>เหตุผล: ผู้สูงอายุที่มีสุขภาพแข็งแรงและอาศัยอยู่กับครอบครัวในชุมชนเมือง ควรจัดระบบการบริการสุขภาพ โดยให้ผู้สูงอายุเข้าศูนย์ส่งเสริมสุขภาพผู้สูงอายุ ส่วนศูนย์การดูแลผู้สูงอายุ อาสาสมัครดูแลผู้สูงอายุ และการดูแลสุขภาพที่บ้านโดยบุคลากรทางสุขภาพ เหมาะสมกับผู้สูงอายุที่มีความเจ็บป่วย"
+            },
+            {
+                id: 6,
+                text: "การปฏิบัติใดแสดงถึงการมีเจตคติที่ดีต่อการดูแลผู้สูงอายุ",
+                choices: [
+                    { id: 1, text: "รวมกลุ่มผู้สูงอายุเต้นลีลาศ" },
+                    { id: 2, text: "พาผู้สูงอายุเข้าวัดฟังธรรม นั่งสมาธิ" },
+                    { id: 3, text: "ดูแลทำความสะอาดร่างกายผู้สูงอายุด้วยความเต็มใจ" },
+                    { id: 4, text: "กระตุ้นผู้สูงอายุที่ปวดเข่า ให้ออกกำลังกายโดยการเหยียดเกร็งกล้ามเนื้อเข่า" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ดูแลทำความสะอาดร่างกายผู้สูงอายุด้วยความเต็มใจ<br><br>เหตุผล: การมีเจตคติที่ดีต่อการดูแลผู้สูงอายุเป็นการตระหนักถึงคุณค่าของความสูงอายุให้ผู้สูงอายุเกิดความภาคภูมิใจ การดูแลทำความสะอาดร่างกายผู้สูงอายุด้วยความเต็มใจ แสดงถึงความเอื้ออาทร และยอมรับในตัวผู้สูงอายุ ซึ่งการกระทำดังกล่าวเป็นการแสดงเจตคติที่ดี"
+            },
+            {
+                id: 7,
+                text: "ผู้สูงอายุที่เจ็บป่วยด้วยโรคปอดอุดกั้นเรื้อรัง มีประวัติการสูบบุหรี่มานาน 35 ปี ปัจจุบันยังสูบบุหรี่อยู่ การเจ็บป่วยของผู้สูงอายุรายนี้เป็นไปตามทฤษฎีความสูงอายุใด",
+                choices: [
+                    { id: 1, text: "ทฤษฎีการสะสม (Accumulative theory)" },
+                    { id: 2, text: "ทฤษฎีอนุมูลอิสระ (Free radical theory)" },
+                    { id: 3, text: "ทฤษฎีเสื่อมโทรม (Wear and tear theory)" },
+                    { id: 4, text: "ทฤษฎีเชื่อมตามขวาง (Cross linkage theory)" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>ทฤษฎีอนุมูลอิสระ (Free radical theory)<br><br>เหตุผล: ทฤษฎีอนุมูลอิสระกล่าวว่าความสูงอายุเกิดจากการได้รับอนุมูลอิสระซึ่งเป็นสาเหตุที่ทำให้เซลล์อายุสั้นและตายได้ อนุมูลอิสระ อาจได้รับจากกระบวนการ Metabolism ของร่างกายหรือได้รับจากภายนอกทั่วไปในผู้ที่สูบบุหรี่มาเป็นเวลานาน ก็จะได้รับสารอนุมูลอิสระสะสม จนทำให้เกิดโรคต่างๆ เช่น COPD มะเร็งปอด หรือโรคหัวใจและหลอดเลือด"
+            },
+            {
+                id: 8,
+                text: "ผู้สูงอายุชายอายุ 66 ปี เป็นนักกีฬาเทนนิสตั้งแต่สมัยยังหนุ่ม ปัจจุบันมีปัญหาข้อเข่าเสื่อม ผู้สูงอายุรายนี้สามารถอธิบายด้วยทฤษฎีความสูงอายุทฤษฎีใด",
+                choices: [
+                    { id: 1, text: "ทฤษฎีเชื่อมตามขวาง (Cross linkage theory)" },
+                    { id: 2, text: "ทฤษฎีเสื่อมโทรม (Wear and tear theory)" },
+                    { id: 3, text: "ทฤษฎีการสะสม (Accumulative theory)" },
+                    { id: 4, text: "ทฤษฎีอนุมูลอิสระ (Free radical theory)" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>ทฤษฎีเสื่อมโทรม (Wear and tear theory)<br><br>เหตุผล: ทฤษฎีการเสื่อมโทรม (Wear and Tear Theory) คือการบาดเจ็บจากการใช้งานของอวัยวะนานๆ เช่น เป็นนักกีฬาเทนนิสตั้งแต่สมัยยังหนุ่ม มีการใช้ข้อบ่อยๆ ทำให้ข้อเสื่อมได้"
+            },
+            {
+                id: 9,
+                text: "ผู้สูงอายุหญิง เมื่อวัยสาวเป็นคนรักสันโดษ ภายหลังเกษียณอายุราชการ เพื่อให้สอดคล้องกับทฤษฎีความต่อเนื่อง (Continuity theory) ควรให้คำแนะนำการปฏิบัติตัวสำหรับผู้สูงอายุรายนี้อย่างไร",
+                choices: [
+                    { id: 1, text: "เพาะชำต้นไม้อยู่ที่บ้าน" },
+                    { id: 2, text: "เปิดร้านขายของชำที่บ้าน" },
+                    { id: 3, text: "เดินทางไปพบเพื่อนเก่าที่คุ้นเคย" },
+                    { id: 4, text: "ไปฟังธรรมเทศนาที่วัดเป็นประจำ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>เพาะชำต้นไม้อยู่ที่บ้าน<br><br>เหตุผล: แนวคิดของทฤษฎีความต่อเนื่อง (Continuity Theory) คือ การคงไว้ซึ่งบุคลิกภาพและพฤติกรรมเดิมตั้งแต่วัยผู้ใหญ่ และใช้กลไกการปรับตัวแบบเดิม เช่น เคยมีชีวิตแบบสันโดษ เมื่อเกษียณแล้วก็ยังคงเคยชินกับการทำกิจกรรมดังกล่าวจึงใช้เวลาว่างเพาะชำต้นไม้อยู่ที่บ้าน"
+            },
+            {
+                id: 10,
+                text: "ผู้สูงอายุหญิงเคยประกอบอาชีพเป็นพนักงานบัญชี มีบุคลิกภาพเงียบขรึม ภายหลังเลิกงานจะรีบกลับบ้าน ไม่ชอบเที่ยว ตามทฤษฎีความต่อเนื่อง (Continuity theory) จะให้คำแนะนำกับผู้สูงอายุรายนี้อย่างไร",
+                choices: [
+                    { id: 1, text: "แนะนำหากิจกรรมที่ชอบทำอยู่บ้าน" },
+                    { id: 2, text: "ชวนผู้สูงอายุไปทำบุญ ถือศีลที่วัดทุกวันพระ" },
+                    { id: 3, text: "เป็นผู้นำอาสาสมัครสอนประชาชนทำบัญชีครัวเรือน" },
+                    { id: 4, text: "เป็นแกนนำจัดตั้งสหกรณ์ออมทรัพย์ผู้สูงอายุภายหลังเกษียณในชุมชน" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>แนะนำหากิจกรรมที่ชอบทำอยู่บ้าน<br><br>เหตุผล: ทฤษฎีความต่อเนื่อง (Continuity theory) กล่าวถึงการปรับตัวทางสังคมของผู้สูงอายุตามบุคลิกภาพ และแบบแผนการดำเนินชีวิตของบุคคล โดยคนที่ชอบอยู่เงียบๆ พอสูงอายุก็จะอยู่บ้านไม่ยุ่งเกี่ยวกับใคร ซึ่งต่างจากคนชอบสมาคมพอสูงอายุก็จะเข้าร่วมกิจกรรม ถ้าสภาพร่างกายและโอกาสอำนวย"
+            },
+            {
+                id: 11,
+                text: "ผู้สูงอายุชายวัย 65 ปี เคยรับราชการตำรวจ หลังเกษียณอายุราชการชอบอยู่บ้าน ดูแลต้นไม้ ไม่ค่อยเข้าสังคม พยาบาลจึงได้เข้าไปชักชวนให้เข้าร่วมกิจกรรม แต่ถูกปฏิเสธทุกครั้ง โดยให้เหตุผลว่า “อยู่บ้านดีกว่า สงบดี” จากสถานการณ์ สอดคล้องกับทฤษฎีใด",
+                choices: [
+                    { id: 1, text: "ทฤษฎีกิจกรรม (Activity Theory)" },
+                    { id: 2, text: "ทฤษฎีความต่อเนื่อง (Continuity Theory)" },
+                    { id: 3, text: "ทฤษฎีการถดถอย (Disengagement Theory)" },
+                    { id: 4, text: "ทฤษฎีของอีริคสัน (Erickson's epigenetic Theory)" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ทฤษฎีการถดถอย (Disengagement Theory)<br><br>เหตุผล: ผู้สูงอายุรายนี้ก่อนหน้านี้เคยเคยรับราชการตำรวจซึ่งต้องมีปฏิสัมพันธ์กับสังคมและ หลังเกษียณอายุราชการชอบอยู่บ้าน ดูแลต้นไม้ ไม่ค่อยเข้าสังคม ซึ่งเป็นไปตามทฤษฎีถดถอยจากสังคม (Disengagement theory) ผู้สูงอายุรายนี้เดิมด้วยอาชีพต้องมีปฏิสัมพันธ์กับบุคคลอื่น เมื่อเข้าสู่วัยสูงอายุมีการปรับเปลี่ยนถอนออกจากบทบาทเดิมคือ ไม่ต้องการเกี่ยวข้องกับกิจกรรมและมีบทบาททางสังคม จึงเป็นไปตามทฤษฎีการถดถอย"
+            },
+            {
+                id: 12,
+                text: "ผู้สูงอายุหญิงวัย 84 ปี ช่วยเหลือตนเองได้ ความทรงจำดี อาศัยอยู่กับครอบครัวบุตรชาย เข้าร่วมกิจกรรมในชมรมผู้สูงอายุสม่ำเสมอ ปัจจัยข้อใดที่ทำให้ผู้สูงอายุรายนี้มีคุณภาพชีวิตที่ดี",
+                choices: [
+                    { id: 1, text: "การไม่มีโรคประจำตัว" },
+                    { id: 2, text: "การมีเครือข่ายทางสังคม" },
+                    { id: 3, text: "ความเชื่อทางด้านสุขภาพ" },
+                    { id: 4, text: "การเข้าถึงหน่วยบริการสุขภาพ" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>การมีเครือข่ายทางสังคม<br><br>เหตุผล: ปัจจัยที่เกี่ยวข้องกับการเปลี่ยนแปลงด้านจิตใจ และด้านสังคมของผู้สูงอายุ ได้แก่ บทบาทสถานภาพในครอบครัว และการทำงาน รวมทั้งความคาดหวังของสังคมต่อการแสดงออกตามคุณค่า และความต้องการของสังคม ซึ่งปัจจัยที่เกี่ยวข้องกับผู้สูงอายุรายนี้ ที่ทำให้ผู้สูงอายุมีคุณภาพชีวิตที่ดีคือการมีเครือข่ายทางสังคม"
+            },
+            {
+                id: 13,
+                text: "ผู้สูงอายุที่มีหลังค่อมเล็กน้อย เมื่อวัดความสูง ผู้สูงอายุบอกว่า “เมื่อก่อนยายสูงกว่านี้” การเปลี่ยนแปลงที่เกิดขึ้นเป็นเพราะเหตุใด",
+                choices: [
+                    { id: 1, text: "กระดูกสันหลังช่วงคอและเอวมีการยุบตัวลงด้านหลัง" },
+                    { id: 2, text: "หมอนรองกระดูกบางลง ช่องระหว่างปล้องกระดูกแคบลง" },
+                    { id: 3, text: "กระดูกอ่อนบริเวณกระดูกสันหลังหนาตัวเบียดกระดูกสันหลัง" },
+                    { id: 4, text: "มีการเสื่อมของกระดูกสันหลังและน้ำไขข้อรองกระดูกผลิตน้อยลง" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>หมอนรองกระดูกบางลง ช่องระหว่างปล้องกระดูกแคบลง<br><br>เหตุผล: การเปลี่ยนแปลงที่เกิดขึ้นในระบบกล้ามเนื้อและกระดูกจะทำให้ความยาวของกระดูกสันหลังลดลง เพราะหมอนรองกระดูกสูญเสียน้ำและบางลง สันหลังผุมากขึ้นทำให้ผู้สูงอายุหลังค่อม ความสูงของผู้สูงอายุจะลดลงประมาณ 1-3 นิ้ว"
+            },
+            {
+                id: 14,
+                text: "ผู้สูงอายุชายอายุ 64 ปี เวลาทำกิจวัตรมีอาการเหนื่อยเร็วขึ้น และมีเพื่อนทักว่าซีด ข้อใดอธิบายการเปลี่ยนแปลงนี้ถูกต้อง",
+                choices: [
+                    { id: 1, text: "การสร้างน้ำดีลดลง ทำให้การดูดซึมเหล็กลดลง" },
+                    { id: 2, text: "การสร้างกรดเกลือลดลง ทำให้การดูดซึมโปรตีนลดลง" },
+                    { id: 3, text: "การสร้างเม็ดเลือดแดงและการดูดซึมวิตามินบี 12 ลดลง" },
+                    { id: 4, text: "การสร้างเอ็นไซม์ในกระเพาะอาหารลดลง ทำให้การดูดซึมโฟลิคลดลง" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>การสร้างเม็ดเลือดแดงและการดูดซึมวิตามินบี 12 ลดลง<br><br>เหตุผล: ในวัยผู้สูงอายุ มีการเปลี่ยนแปลงในระบบทางเดินอาหารโดยเฉพาะกระเพาะอาหารมีการลดระดับ Intrinsic factor ซึ่งหลังจากบริเวณ Cardia และ Fundusของกระเพาะอาหารเป็นเหตุให้การดูดซึมวิตามินบี 12 ที่บริเวณ ilium ลดลงเกิดโรคโลหิตจางชนิด pernicious anemia"
+            },
+            {
+                id: 15,
+                text: "ผู้สูงอายุอดีตเคยเป็นผู้นำหมู่บ้าน บ่นว่า “จะทำอะไรก็ไม่คล่องแคล่วเหมือนเมื่อก่อน ป่วยกระเสาะกระแสะ” แสดงว่าผู้สูงอายุมีการเปลี่ยนแปลงทางจิตใจ จากสาเหตุใด",
+                choices: [
+                    { id: 1, text: "การสูญเสียบทบาทหน้าที่" },
+                    { id: 2, text: "การสูญเสียอำนาจทางสังคม" },
+                    { id: 3, text: "การสูญเสียอัตมโนทัศน์แห่งตน" },
+                    { id: 4, text: "การสูญเสียความสามารถทางด้านร่างกาย" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>การสูญเสียอัตมโนทัศน์แห่งตน<br><br>เหตุผล: การเปลี่ยนแปลงภายในร่างกาย ในระบบต่างๆ ทำให้เกิดโรคทางกายได้ เช่น โรคหัวใจ โรคข้อ ความจำเสื่อม สูญเสียการได้ยิน ตามองไม่เห็น เป็นต้น ปัจจัยที่กล่าวมานี้ทำให้ผู้สูงอายุ มีการเปลี่ยนแปลงจิตใจ ทำให้วิตกกังวล การขาดความมั่นใจและความปลอดภัยต่างๆ มีการมองตนในด้านลบ ผู้สูงอายุมักจะชดเชยด้วยการสะสมข้าวของ การย้ำคิดย้ำทำ การชอบบ่น อารมณ์ไม่คงที่ โกรธง่ายแต่บางรายใจดี ทั้งนี้อยู่กับสภาพแวดล้อมสังคมและประสบการณ์ที่ผ่านมา การเปลี่ยนแปลงต่างๆ ดังกล่าวเป็นการเปลี่ยนแปลงที่เกิดกับผู้สูงอายุปกติ ซึ่งผู้สูงอายุจะสามารถจัดการปรับตัวต่อสิ่งที่เกิดขึ้นได้ และเป็นผู้สูงอายุที่มีสุขภาพจิตดี แต่ถ้าไม่สามารถปรับตัวได้ ก็จะเกิดปัญหาสุขภาพจิตตามมา"
+            },
+            {
+                id: 16,
+                text: "การประเมินความสามารถในการทำกิจวัตรประจำวัน (ADL) ของผู้สูงอายุที่ต้องใช้รถเข็น ช่วยตัวเองให้เคลื่อนที่ได้ สวมเสื้อได้ สวมกางเกงต้องมีผู้ช่วย ไปห้องน้ำและอาบน้ำได้เองแต่ต้องมีผู้ช่วยในการทำความสะอาด กลั้นปัสสาวะไม่ได้ ผู้สูงอายุรายนี้ควรได้รับการดูแลอย่างไร",
+                choices: [
+                    { id: 1, text: "มีภาวะพึ่งพามากควรจัดหาผู้ดูแลให้การช่วยเหลืออย่างใกล้ชิด" },
+                    { id: 2, text: "มีภาวะพึ่งพาทั้งหมดต้องจัดผู้ดูแลทำกิจวัตรประจำวันให้ทั้งหมด" },
+                    { id: 3, text: "มีภาวะพึ่งพาเล็กน้อยควรส่งเสริมให้ทำกิจวัตรประจำวันด้วยตนเอง" },
+                    { id: 4, text: "มีภาวะพึ่งพาปานกลางควรส่งเสริมให้ทำกิจวัตรประจำวันด้วยตนเองอย่างสม่ำเสมอ" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>มีภาวะพึ่งพาเล็กน้อยควรส่งเสริมให้ทำกิจวัตรประจำวันด้วยตนเอง<br><br>เหตุผล: การประเมินความสามารถในการปฏิบัติกิจวัตรประจำวัน (Barthel's Index of Activity Daily Living) คือ แบบประเมินสมรรถภาพในเชิงปฏิบัติ ประกอบด้วย 10 กิจกรรม คือ การเคลื่อนย้าย การเดิน การใช้ห้องสุขา การล้างหน้า การควบคุมการขับถ่ายอุจจาระ การควบคุมการขับถ่ายปัสสาวะการอาบน้ำ การรับประทานอาหาร การสวมใส่เสื้อผ้า และการขึ้นลงบันไดหนึ่งขั้น คะแนนเต็ม 20 คะแนน จากสถานการณ์ ประเมิน ADL ได้ 12 คะแนน มีภาวะพึ่งพาเล็กน้อยควรส่งเสริมให้ทำกิจวัตรประจำวันด้วยตนเอง"
+            },
+            {
+                id: 17,
+                text: "ข้อใดเป็นการประเมินความสามารถในการทำกิจวัตรประจำวันขั้นสูงของผู้สูงอายุ Instrumental Activities of Daily Living Scale (IADL)",
+                choices: [
+                    { id: 1, text: "การแต่งตัว" },
+                    { id: 2, text: "การใช้ห้องสุขา" },
+                    { id: 3, text: "การรับประทานอาหาร" },
+                    { id: 4, text: "การโดยสารรถประจำทาง" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>การโดยสารรถประจำทาง<br><br>เหตุผล: การใช้แบบประเมินประเมิน Instrumental Activities of Daily Living Scale (IADL) หรือความสามารถในการปฏิบัติกิจวัตรประจำวันขั้นสูง ซึ่งประเมินทั้งหมด 7 กิจกรรม ได้แก่ การใช้โทรศัพท์,การเดินทาง, จ่ายตลาด, การเตรียมอาหาร,ทำงานบ้าน, รับประทานยา และจัดการเรื่องเงิน"
+            },
+            {
+                id: 18,
+                text: "ในผู้สูงอายุที่มีภาวะสมองเริ่มเสื่อมควรเลือกใช้การประเมินแบบใดเพื่อวัดความจำแบบ Recall memory",
+                choices: [
+                    { id: 1, text: "ให้สะกดถอยหลังพยัญชนะคำว่า “มะนาว”" },
+                    { id: 2, text: "พูดตามคำว่า “ใครใคร่ขายไก่ไข่” ทั้งหมด 3 รอบ" },
+                    { id: 3, text: "จำชื่อ “ดอกไม้ แม่น้ำ รถไฟ” แล้วถามซ้ำภายใน 5 นาที" },
+                    { id: 4, text: "ยื่นดินสอให้ผู้ถูกทดสอบดูและถามว่า “ของสิ่งนี้เรียกว่าอะไร”" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>จำชื่อ “ดอกไม้ แม่น้ำ รถไฟ” แล้วถามซ้ำภายใน 5 นาที<br><br>เหตุผล: ผู้สูงอายุที่สงสัยว่ามีภาวะสมองเริ่มเสื่อมควรได้รับการประเมินด้านสติปัญญา (Cognitive assessment) โดยใช้แบบทดสอบสภาพสมองเสื่อมเบื้องต้น ฉบับภาษาไทย (Mini Mental State Examination: MMSE-Thai) ประกอบด้วย การประเมิน Orientation for time, orientation for place, registration, attention/calculation, recall, naming, repetition, verbal command, written command, writing และ Visio construction คะแนนเต็ม 30 คะแนน วัดความจำแบบRecall memory ประเมินได้โดยการจำชื่อ “ดอกไม้ แม่น้ำ รถไฟ” แล้วถามซ้ำภายใน 5 นาที"
+            },
+            {
+                id: 19,
+                text: "ผู้สูงอายุ อายุ 65 ปี ชอบออกกำลังกาย มีปัญหาข้อเข่าเสื่อม ยังไม่อักเสบ ควรแนะนำให้ออกกำลังกายอย่างไรจึงเหมาะสม",
+                choices: [
+                    { id: 1, text: "แอร์โรบิกในน้ำ" },
+                    { id: 2, text: "ปั่นจักรยาน" },
+                    { id: 3, text: "เดินเร็ว" },
+                    { id: 4, text: "วิ่งช้าๆ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>แอร์โรบิกในน้ำ<br><br>เหตุผล: การออกกำลังกายของผู้สูงอายุที่มีปัญหาข้อเข่าเสื่อม ไม่ควรมีแรงกดที่เข่า จากการที่น้ำในข้อลดลงทำให้กระดูกข้อสัมผัสกันมากขึ้น เกิดการอักเสบ ติดเชื้อได้ง่ายการออกกำลังกายที่เหมาะสมจึงเป็นการแอร์โรบิกในน้ำ เพื่อให้น้ำพยุงรับน้ำหนักตัวไว้"
+            },
+            {
+                id: 20,
+                text: "ผู้สูงอายุ อายุ 70 ปี อยู่บ้านสองชั้น ตามลำพัง ทำงานบ้านเอง แต่ไม่ค่อยสะอาดเหมือนสมัยก่อน ในบ้านมีของเยอะ เคยหกล้มในบ้าน 1 ครั้ง จากการสดุดทางต่างระดับหน้าห้องน้ำ ข้อใดเป็นคำแนะนำในการป้องกันอุบัติเหตุในผู้สูงอายุรายนี้",
+                choices: [
+                    { id: 1, text: "จัดย้ายสิ่งของให้เป็นระเบียบ" },
+                    { id: 2, text: "จัดวางพรมเช็ดเท้าไว้หน้าห้องน้ำ" },
+                    { id: 3, text: "ติดสติกเกอร์สีส้มสะท้อนแสงไว้ที่สวิตไฟ" },
+                    { id: 4, text: "ติดสติกเกอร์สีเขียวที่ทางต่างระดับหน้าห้องน้ำ" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ติดสติกเกอร์สีส้มสะท้อนแสงไว้ที่สวิตไฟ<br><br>เหตุผล: การจัดสภาพแวดล้อมที่เหมาะกับผู้สูงอายุ ต้องเห็นชัดเจน เนื่องจากผู้สูงอายุรูม่านตาเล็กลง ปฏิกิริยาต่อแสงช้าลง ทำให้การมองเห็นไม่ดีโดยเฉพาะในที่มืด ต้องอาศัยแสงสว่างมากกว่าคนปกติ แก้วตาแข็ง ยืดหยุ่นลดลง ขุ่นมัว ทำให้ความสามารถในการมองเห็นและเทียบสีลดลง จึงแยกสีที่คล้ายกันได้ไม่ดี สีที่เห็นชัดในผู้สูงอายุคือ สีแดง ส้ม เหลือง สีที่แยกได้ไม่ชัดคือสีน้ำเงิน ม่วง และเขียว การติด สติกเกอร์สีส้มสะท้อนแสงไว้ที่สวิตไฟ จึงทำให้ผู้สูงอายุเห็นชัดเจนขึ้น ส่วนการจัดย้ายสิ่งของบ่อย ไม่เหมาะสมเนื่องจากผู้สูงอายุจะมีความคุ้นเคยกับสภาพแวดล้อมเดิม เนื่องจากมีการเรียนรู้สิ่งใหม่ๆ และความจำในปัจจุบันลดลง การจัดวางพรมไว้หน้าบันได ทำให้ลื่นหกล้ม สะดุดได้ง่าย"
+            }
+        ];
+
+        let currentIndex = 0;
+        let answeredState = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let totalSeconds = 0;
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            
+            totalSeconds = 0;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                totalSeconds++;
+                updateTimerDisplay();
+            }, 1000);
+            
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const sec = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${min}:${sec}`;
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            const userAns = answeredState[index];
+            
+            document.getElementById('current-q').innerText = index + 1;
+            document.getElementById('total-q').innerText = questions.length;
+            document.getElementById('progress-bar').style.width = ((index + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = q.text;
+            
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            q.choices.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full bg-white border border-slate-200 rounded-lg p-4 text-left group relative shadow-sm hover:border-green-400';
+                
+                const isCorrect = (q.correct === c.id);
+                if (userAns !== null) {
+                    if (isCorrect) btn.classList.add('correct');
+                    else if (c.id === userAns) btn.classList.add('wrong');
+                    else btn.classList.add('opacity-60');
+                    btn.disabled = true;
+                } else {
+                    btn.onclick = () => { answeredState[index] = c.id; renderQuestion(index); };
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ${userAns !== null && isCorrect ? 'correct-mark' : (userAns === c.id && !isCorrect ? 'wrong-mark' : '')}">${c.id}</div>
+                        <span class="text-slate-700 text-sm mt-0.5">${c.text}</span>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+
+            if (userAns !== null && q.explanation) {
+                expBox.classList.remove('hidden');
+                document.getElementById('explanation-content').innerHTML = q.explanation;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            if (index === questions.length - 1) {
+                nextText.innerText = "ส่งข้อสอบ";
+                nextBtn.onclick = finishQuiz;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-orange-500 text-white font-bold hover:bg-orange-600 transition-all flex items-center justify-center gap-2 shadow-md";
+            } else {
+                nextText.innerText = "ถัดไป";
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-green-600 text-white font-bold hover:bg-green-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-green-200 font-bold";
+            }
+
+            document.getElementById('jump-select').value = index;
+            document.getElementById('content-area').scrollTop = 0;
+        }
+
+        function nextQuestion() { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(currentIndex); } }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } }
+        function jumpToQuestion(val) { if(val!=="") { currentIndex = parseInt(val); renderQuestion(currentIndex); } }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('question-view').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let score = 0;
+            answeredState.forEach((ans, idx) => { if(ans === questions[idx].correct) score++; });
+            
+            document.getElementById('result-score').innerText = `${score} / ${questions.length}`;
+            document.getElementById('result-time').innerText = document.getElementById('timer-display').innerText;
+            document.getElementById('result-percent').innerText = `${Math.round((score/questions.length)*100)}%`;
+        }
+
+        function viewReview() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function resetQuiz() {
+            answeredState = new Array(questions.length).fill(null);
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // Initialize jump menu
+        const select = document.getElementById('jump-select');
+        questions.forEach((q, i) => {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.innerText = `ข้อ ${q.id}: ${q.text.substring(0, 30)}...`;
+            select.appendChild(opt);
+        });
+
+    </script>
+</body>
+</html>
